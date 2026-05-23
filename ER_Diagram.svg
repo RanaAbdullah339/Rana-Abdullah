@@ -1,0 +1,253 @@
+<svg width="1400" height="950" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .entity-box { fill: #E8F4F8; stroke: #2C3E50; stroke-width: 2; }
+      .entity-title { fill: #FFFFFF; font-size: 16px; font-weight: bold; font-family: Arial; }
+      .pk-attr { fill: #FF8C00; stroke: #FF6B00; stroke-width: 2; }
+      .fk-attr { fill: #4CAF50; stroke: #388E3C; stroke-width: 2; }
+      .regular-attr { fill: #FFFFFF; stroke: #95A5A6; stroke-width: 1; }
+      .attr-text { fill: #2C3E50; font-size: 12px; font-family: Arial; font-weight: 500; }
+      .attr-label { fill: #FFFFFF; font-size: 10px; font-family: Arial; font-weight: bold; }
+      .pk-label { fill: #FFFFFF; font-weight: bold; font-size: 10px; }
+      .fk-label { fill: #FFFFFF; font-weight: bold; font-size: 10px; }
+      .relationship-line { stroke: #34495E; stroke-width: 2.5; fill: none; }
+      .relationship-label { fill: #34495E; font-size: 12px; font-weight: bold; font-family: Arial; }
+      .cardinality { fill: #E74C3C; font-size: 13px; font-weight: bold; font-family: Arial; }
+      .constraint-text { fill: #F39C12; font-size: 10px; font-family: Arial; font-weight: bold; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="950" fill="#F8F9FA"/>
+
+  <!-- Title -->
+  <text x="700" y="35" style="font-size: 28px; font-weight: bold; text-anchor: middle; fill: #2C3E50; font-family: Arial;">
+    Library Management System - Entity Relationship Diagram
+  </text>
+
+  <!-- ============ AUTHORS ENTITY ============ -->
+  <g>
+    <!-- Entity box -->
+    <rect x="50" y="100" width="280" height="180" class="entity-box" rx="5"/>
+    
+    <!-- Title -->
+    <rect x="50" y="100" width="280" height="40" fill="#2C3E50"/>
+    <text x="190" y="128" class="entity-title" text-anchor="middle">AUTHORS</text>
+
+    <!-- PK: AuthorID -->
+    <rect x="50" y="140" width="280" height="35" class="pk-attr"/>
+    <text x="65" y="147" class="pk-label">PK</text>
+    <text x="100" y="164" class="attr-text">AuthorID: INT</text>
+
+    <!-- AuthorName -->
+    <rect x="50" y="175" width="280" height="35" class="regular-attr"/>
+    <text x="65" y="182" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="100" y="201" class="attr-text">AuthorName: VARCHAR(60)</text>
+
+    <!-- Constraint -->
+    <rect x="50" y="210" width="280" height="25" fill="#FFF3CD" stroke="#F39C12" stroke-width="1"/>
+    <text x="65" y="226" class="constraint-text">NOT NULL</text>
+  </g>
+
+  <!-- ============ BOOKS ENTITY ============ -->
+  <g>
+    <rect x="400" y="100" width="280" height="240" class="entity-box" rx="5"/>
+    
+    <!-- Title -->
+    <rect x="400" y="100" width="280" height="40" fill="#2C3E50"/>
+    <text x="540" y="128" class="entity-title" text-anchor="middle">BOOKS</text>
+
+    <!-- PK: BookID -->
+    <rect x="400" y="140" width="280" height="35" class="pk-attr"/>
+    <text x="415" y="147" class="pk-label">PK</text>
+    <text x="450" y="164" class="attr-text">BookID: INT</text>
+
+    <!-- Title -->
+    <rect x="400" y="175" width="280" height="35" class="regular-attr"/>
+    <text x="415" y="182" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="450" y="201" class="attr-text">Title: VARCHAR(150)</text>
+
+    <!-- Price -->
+    <rect x="400" y="210" width="280" height="35" class="regular-attr"/>
+    <text x="415" y="217" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="450" y="236" class="attr-text">Price: DECIMAL(6,2)</text>
+
+    <!-- FK: AuthorID -->
+    <rect x="400" y="245" width="280" height="35" class="fk-attr"/>
+    <text x="415" y="252" class="fk-label">FK</text>
+    <text x="450" y="271" class="attr-text">AuthorID: INT</text>
+
+    <!-- Constraint -->
+    <rect x="400" y="280" width="280" height="25" fill="#FFF3CD" stroke="#F39C12" stroke-width="1"/>
+    <text x="415" y="296" class="constraint-text">ON DELETE SET NULL</text>
+  </g>
+
+  <!-- ============ STUDENTS ENTITY ============ -->
+  <g>
+    <rect x="1050" y="100" width="320" height="310" class="entity-box" rx="5"/>
+    
+    <!-- Title -->
+    <rect x="1050" y="100" width="320" height="40" fill="#2C3E50"/>
+    <text x="1210" y="128" class="entity-title" text-anchor="middle">STUDENTS</text>
+
+    <!-- PK: StudentID -->
+    <rect x="1050" y="140" width="320" height="35" class="pk-attr"/>
+    <text x="1065" y="147" class="pk-label">PK</text>
+    <text x="1110" y="164" class="attr-text">StudentID: VARCHAR(30)</text>
+
+    <!-- Name -->
+    <rect x="1050" y="175" width="320" height="35" class="regular-attr"/>
+    <text x="1065" y="182" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="1110" y="201" class="attr-text">Name: VARCHAR(60)</text>
+
+    <!-- Email -->
+    <rect x="1050" y="210" width="320" height="35" class="regular-attr"/>
+    <text x="1065" y="217" class="attr-label" style="fill: #2C3E50;">◯</text>
+    <text x="1110" y="236" class="attr-text">Email: VARCHAR(100)</text>
+
+    <!-- DepartmentName -->
+    <rect x="1050" y="245" width="320" height="35" class="regular-attr"/>
+    <text x="1065" y="252" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="1110" y="271" class="attr-text">DepartmentName: VARCHAR(50)</text>
+
+    <!-- Session -->
+    <rect x="1050" y="280" width="320" height="35" class="regular-attr"/>
+    <text x="1065" y="287" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="1110" y="306" class="attr-text">Session: VARCHAR(20)</text>
+
+    <!-- PhoneNumber -->
+    <rect x="1050" y="315" width="320" height="35" class="regular-attr"/>
+    <text x="1065" y="322" class="attr-label" style="fill: #2C3E50;">◯</text>
+    <text x="1110" y="341" class="attr-text">PhoneNumber: VARCHAR(11)</text>
+
+    <!-- Status -->
+    <rect x="1050" y="350" width="320" height="35" class="regular-attr"/>
+    <text x="1065" y="357" class="attr-label" style="fill: #2C3E50;">◯</text>
+    <text x="1110" y="376" class="attr-text">Status: VARCHAR(30)</text>
+
+    <!-- Constraints -->
+    <rect x="1050" y="385" width="320" height="25" fill="#FFF3CD" stroke="#F39C12" stroke-width="1"/>
+    <text x="1065" y="401" class="constraint-text">UNIQUE(Email), DEFAULT 'active'</text>
+  </g>
+
+  <!-- ============ BORROWRECORDS ENTITY ============ -->
+  <g>
+    <rect x="380" y="540" width="360" height="380" class="entity-box" rx="5"/>
+    
+    <!-- Title -->
+    <rect x="380" y="540" width="360" height="40" fill="#2C3E50"/>
+    <text x="560" y="568" class="entity-title" text-anchor="middle">BORROWRECORDS</text>
+
+    <!-- PK: BorrowID -->
+    <rect x="380" y="580" width="360" height="35" class="pk-attr"/>
+    <text x="395" y="587" class="pk-label">PK</text>
+    <text x="440" y="606" class="attr-text">BorrowID: INT</text>
+
+    <!-- FK: StudentID -->
+    <rect x="380" y="615" width="360" height="35" class="fk-attr"/>
+    <text x="395" y="622" class="fk-label">FK</text>
+    <text x="440" y="641" class="attr-text">StudentID: VARCHAR(30)</text>
+
+    <!-- FK: BookID -->
+    <rect x="380" y="650" width="360" height="35" class="fk-attr"/>
+    <text x="395" y="657" class="fk-label">FK</text>
+    <text x="440" y="676" class="attr-text">BookID: INT</text>
+
+    <!-- BorrowDate -->
+    <rect x="380" y="685" width="360" height="35" class="regular-attr"/>
+    <text x="395" y="692" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="440" y="711" class="attr-text">BorrowDate: DATE</text>
+
+    <!-- DueDate -->
+    <rect x="380" y="720" width="360" height="35" class="regular-attr"/>
+    <text x="395" y="727" class="attr-label" style="fill: #E74C3C;">●</text>
+    <text x="440" y="746" class="attr-text">DueDate: DATE</text>
+
+    <!-- ReturnDate -->
+    <rect x="380" y="755" width="360" height="35" class="regular-attr"/>
+    <text x="395" y="762" class="attr-label" style="fill: #2C3E50;">◯</text>
+    <text x="440" y="781" class="attr-text">ReturnDate: DATE</text>
+
+    <!-- FineAmount -->
+    <rect x="380" y="790" width="360" height="35" class="regular-attr"/>
+    <text x="395" y="797" class="attr-label" style="fill: #2C3E50;">◯</text>
+    <text x="440" y="816" class="attr-text">FineAmount: DECIMAL(5,2)</text>
+
+    <!-- Constraints -->
+    <rect x="380" y="825" width="360" height="25" fill="#FFF3CD" stroke="#F39C12" stroke-width="1"/>
+    <text x="395" y="841" class="constraint-text">DEFAULT 0.00</text>
+
+    <rect x="380" y="850" width="360" height="35" fill="#FFF3CD" stroke="#F39C12" stroke-width="1"/>
+    <text x="395" y="862" class="constraint-text">FK StudentID: ON DELETE CASCADE</text>
+    <text x="395" y="878" class="constraint-text">FK BookID: ON DELETE CASCADE</text>
+  </g>
+
+  <!-- ============ RELATIONSHIPS ============ -->
+
+  <!-- Relationship 1: AUTHORS to BOOKS (1:N) -->
+  <path d="M 330 190 L 400 190" class="relationship-line"/>
+  <!-- Cardinality: 1 on AUTHORS side -->
+  <circle cx="330" cy="190" r="5" fill="none" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Cardinality: N on BOOKS side -->
+  <line x1="395" y1="185" x2="390" y2="195" stroke="#E74C3C" stroke-width="2.5"/>
+  <line x1="395" y1="190" x2="390" y2="190" stroke="#E74C3C" stroke-width="2.5"/>
+  <line x1="395" y1="195" x2="390" y2="185" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Relationship label -->
+  <text x="360" y="175" class="relationship-label" text-anchor="middle">writes</text>
+  <text x="325" y="220" class="cardinality" text-anchor="middle">1..N</text>
+
+  <!-- Relationship 2: BOOKS to BORROWRECORDS (1:N) -->
+  <path d="M 540 340 L 540 540" class="relationship-line"/>
+  <!-- Cardinality: 1 on BOOKS side -->
+  <circle cx="540" cy="340" r="5" fill="none" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Cardinality: N on BORROWRECORDS side -->
+  <line x1="540" y1="535" x2="535" y2="545" stroke="#E74C3C" stroke-width="2.5"/>
+  <line x1="540" y1="535" x2="540" y2="545" stroke="#E74C3C" stroke-width="2.5"/>
+  <line x1="540" y1="535" x2="545" y2="545" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Relationship label -->
+  <text x="555" y="440" class="relationship-label">appears in</text>
+  <text x="560" y="440" class="cardinality">1..N</text>
+
+  <!-- Relationship 3: STUDENTS to BORROWRECORDS (1:N) -->
+  <path d="M 1050 255 L 740 700" class="relationship-line"/>
+  <!-- Cardinality: 1 on STUDENTS side -->
+  <circle cx="1050" cy="255" r="5" fill="none" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Cardinality: N on BORROWRECORDS side -->
+  <line x1="735" y1="695" x2="745" y2="705" stroke="#E74C3C" stroke-width="2.5"/>
+  <line x1="740" y1="695" x2="740" y2="705" stroke="#E74C3C" stroke-width="2.5"/>
+  <line x1="745" y1="695" x2="735" y2="705" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Relationship label -->
+  <text x="920" y="470" class="relationship-label">makes</text>
+  <text x="900" y="470" class="cardinality">1..N</text>
+
+  <!-- ============ LEGEND ============ -->
+  <g>
+    <!-- Legend title -->
+    <text x="50" y="900" style="font-size: 14px; font-weight: bold; fill: #2C3E50; font-family: Arial;">Legend:</text>
+    
+    <!-- PK -->
+    <rect x="50" y="905" width="25" height="20" class="pk-attr"/>
+    <text x="85" y="920" style="font-size: 11px; fill: #2C3E50; font-family: Arial;">Primary Key (PK)</text>
+
+    <!-- FK -->
+    <rect x="280" y="905" width="25" height="20" class="fk-attr"/>
+    <text x="315" y="920" style="font-size: 11px; fill: #2C3E50; font-family: Arial;">Foreign Key (FK)</text>
+
+    <!-- NOT NULL -->
+    <text x="550" y="920" style="font-size: 11px; fill: #2C3E50; font-family: Arial;">● = NOT NULL (Mandatory)</text>
+
+    <!-- NULLABLE -->
+    <text x="850" y="920" style="font-size: 11px; fill: #2C3E50; font-family: Arial;">◯ = NULLABLE (Optional)</text>
+
+    <!-- Cardinality -->
+    <circle cx="1180" cy="912" r="3" fill="none" stroke="#E74C3C" stroke-width="1.5"/>
+    <text x="1195" y="920" style="font-size: 11px; fill: #2C3E50; font-family: Arial;">= One (1)</text>
+    
+    <!-- Cardinality N -->
+    <line x1="1360" y1="907" x2="1355" y2="917" stroke="#E74C3C" stroke-width="1.5"/>
+    <line x1="1360" y1="907" x2="1360" y2="917" stroke="#E74C3C" stroke-width="1.5"/>
+    <line x1="1360" y1="907" x2="1365" y2="917" stroke="#E74C3C" stroke-width="1.5"/>
+  </g>
+
+</svg>
